@@ -1,0 +1,154 @@
+{
+  "oddOneOut": [
+    {
+      "sentences": [
+        "The dog fetched the ball from the yard.",
+        "My puppy loves playing fetch in the park.",
+        "Dogs are energetic and enjoy outdoor games.",
+        "The stock market crashed in 2008."
+      ],
+      "outlier": 3,
+      "difficulty": "easy"
+    },
+    {
+      "sentences": [
+        "Python is great for data science.",
+        "R is widely used in statistical analysis.",
+        "Julia is designed for numerical computing.",
+        "The Eiffel Tower is located in Paris."
+      ],
+      "outlier": 3,
+      "difficulty": "easy"
+    },
+    {
+      "sentences": [
+        "The cake was baked at 350 degrees for 30 minutes.",
+        "She frosted the cupcakes with vanilla buttercream.",
+        "The cookies need to cool on a wire rack.",
+        "The spacecraft entered orbit around Jupiter."
+      ],
+      "outlier": 3,
+      "difficulty": "easy"
+    },
+    {
+      "sentences": [
+        "Electric cars produce zero direct emissions.",
+        "Solar panels convert sunlight to electricity.",
+        "Wind turbines generate renewable power.",
+        "Ancient Rome had an extensive road network."
+      ],
+      "outlier": 3,
+      "difficulty": "easy"
+    },
+    {
+      "sentences": [
+        "The quarterback threw a perfect spiral pass.",
+        "The soccer player scored with a header.",
+        "The tennis serve reached 130 miles per hour.",
+        "Photosynthesis occurs in the chloroplasts of plant cells."
+      ],
+      "outlier": 3,
+      "difficulty": "easy"
+    },
+    {
+      "sentences": [
+        "Machine learning models require training data.",
+        "Neural networks learn patterns from examples.",
+        "Supervised learning uses labeled datasets.",
+        "The Great Barrier Reef is the largest coral system."
+      ],
+      "outlier": 3,
+      "difficulty": "medium"
+    },
+    {
+      "sentences": [
+        "Shakespeare wrote Hamlet in the early 1600s.",
+        "Dickens published Oliver Twist in 1838.",
+        "Tolstoy is famous for War and Peace.",
+        "Quantum entanglement connects distant particles."
+      ],
+      "outlier": 3,
+      "difficulty": "medium"
+    },
+    {
+      "sentences": [
+        "The guitar has six strings in standard tuning.",
+        "Piano keys are arranged in octaves of twelve notes.",
+        "Violins are played with a bow across the strings.",
+        "Glaciers form from compressed snow over centuries."
+      ],
+      "outlier": 3,
+      "difficulty": "medium"
+    },
+    {
+      "sentences": [
+        "Antibiotics fight bacterial infections effectively.",
+        "Vaccines prevent diseases by training the immune system.",
+        "Surgery can repair damaged tissues and organs.",
+        "Impressionist painters captured light and movement."
+      ],
+      "outlier": 3,
+      "difficulty": "medium"
+    },
+    {
+      "sentences": [
+        "The CEO announced quarterly earnings exceeded expectations.",
+        "Revenue grew by fifteen percent year over year.",
+        "The company plans to expand into new markets.",
+        "Dolphins communicate using clicks and whistles."
+      ],
+      "outlier": 3,
+      "difficulty": "medium"
+    },
+    {
+      "sentences": [
+        "Deep learning uses layers of neural networks.",
+        "Convolutional networks excel at image recognition.",
+        "Transformers have revolutionized language models.",
+        "Random forests combine multiple decision trees."
+      ],
+      "outlier": 3,
+      "difficulty": "hard"
+    },
+    {
+      "sentences": [
+        "The Earth orbits the Sun once per year.",
+        "Mars takes about 687 days to orbit the Sun.",
+        "Jupiter's orbital period is nearly 12 Earth years.",
+        "The Moon orbits Earth every 27.3 days."
+      ],
+      "outlier": 3,
+      "difficulty": "hard"
+    },
+    {
+      "sentences": [
+        "Elephants are the largest land animals alive today.",
+        "Blue whales can grow up to 100 feet long.",
+        "Giraffes are the tallest mammals on Earth.",
+        "Hummingbirds are the smallest birds in the world."
+      ],
+      "outlier": 3,
+      "difficulty": "hard"
+    },
+    {
+      "sentences": [
+        "Bitcoin uses proof-of-work for consensus.",
+        "Ethereum transitioned to proof-of-stake in 2022.",
+        "Blockchain creates an immutable transaction ledger.",
+        "Encryption protects data using mathematical algorithms."
+      ],
+      "outlier": 3,
+      "difficulty": "hard"
+    },
+    {
+      "sentences": [
+        "Impressionism focused on capturing light and color.",
+        "Cubism depicted objects from multiple perspectives.",
+        "Surrealism explored dreams and the unconscious mind.",
+        "Baroque architecture featured ornate decoration."
+      ],
+      "outlier": 3,
+      "difficulty": "hard"
+    }
+  ]
+}

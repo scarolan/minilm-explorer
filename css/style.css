@@ -1,0 +1,586 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-hover: #242836;
+  --border: #2e3241;
+  --text: #e4e6ed;
+  --text-muted: #8b8fa3;
+  --primary: #6c8cff;
+  --primary-hover: #8aa4ff;
+  --accent: #4ecdc4;
+  --danger: #ff6b6b;
+  --success: #51cf66;
+  --warning: #ffd43b;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Loading Overlay ── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  text-align: center;
+  max-width: 420px;
+  padding: 0 1.5rem;
+}
+
+.loading-content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.loading-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ── Spinner for buttons ── */
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.btn.loading::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Header ── */
+.site-header {
+  text-align: center;
+  padding: 2rem 1.5rem 1rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Tab Navigation ── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  padding: 0 1.5rem;
+  max-width: 900px;
+  margin: 1rem auto 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+/* ── Tab Panels ── */
+.tab-panels {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.tab-panel {
+  display: none;
+  background: var(--surface);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Demo Header ── */
+.demo-header {
+  margin-bottom: 1.5rem;
+}
+
+.demo-header h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.demo-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Form Elements ── */
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.input-group.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.input-group.inline label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+input[type="number"] {
+  width: 70px;
+}
+
+input[type="range"] {
+  width: 160px;
+  accent-color: var(--primary);
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-row input[type="text"] {
+  flex: 1;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 0.55rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+/* ── Similarity Inputs ── */
+.similarity-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Gauge ── */
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.gauge-track {
+  width: 100%;
+  max-width: 400px;
+  height: 24px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--danger), var(--warning), var(--success));
+  position: relative;
+  overflow: visible;
+}
+
+.gauge-needle {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 32px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: left 0.5s ease;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+
+.gauge-score {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ── Results Area ── */
+.results-area {
+  margin-top: 1rem;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  gap: 1rem;
+  transition: background 0.15s;
+}
+
+.result-item:hover {
+  background: var(--surface-hover);
+}
+
+.result-text {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.result-score {
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* ── Chart Container ── */
+.chart-container {
+  margin-top: 1rem;
+  position: relative;
+  max-height: 400px;
+}
+
+/* ── Heatmap ── */
+.heatmap-container {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.heatmap-container canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── Game ── */
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+#game-score {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.game-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.game-option {
+  padding: 1rem;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.game-option:hover {
+  border-color: var(--primary);
+  background: var(--surface-hover);
+}
+
+.game-option.correct {
+  border-color: var(--success);
+  background: rgba(81, 207, 102, 0.1);
+}
+
+.game-option.wrong {
+  border-color: var(--danger);
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.game-option.revealed {
+  border-color: var(--success);
+}
+
+.game-option:disabled {
+  cursor: default;
+}
+
+/* ── Cluster list ── */
+.cluster-group {
+  margin-bottom: 1rem;
+}
+
+.cluster-group h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.cluster-group ul {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+.cluster-group li {
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  color: var(--text-muted);
+}
+
+/* ── Duplicate pairs ── */
+.duplicate-pair {
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  border-left: 3px solid var(--warning);
+}
+
+.duplicate-pair .pair-score {
+  font-weight: 600;
+  color: var(--warning);
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.duplicate-pair .pair-texts {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.duplicate-pair .pair-texts span {
+  display: block;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.site-footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Status text ── */
+.status-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* ── Focus Styles (Accessibility) ── */
+.btn:focus-visible,
+.tab-btn:focus-visible,
+.game-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-header h1 { font-size: 1.5rem; }
+  .tagline { font-size: 0.85rem; }
+
+  .tab-nav {
+    padding: 0 1rem;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .tab-panels {
+    padding: 0 1rem 2rem;
+  }
+
+  .tab-panel {
+    padding: 1rem;
+  }
+
+  .similarity-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .game-area {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

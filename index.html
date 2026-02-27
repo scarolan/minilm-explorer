@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniLM Explorer — In-Browser Sentence Embeddings</title>
+  <meta name="description" content="Interactive showcase of the all-MiniLM-L6-v2 sentence embedding model running entirely in your browser with Transformers.js">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      <h2>Loading MiniLM Model</h2>
+      <p class="loading-subtitle">Downloading ~23 MB model to run locally in your browser</p>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">Initializing...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1>MiniLM Explorer</h1>
+    <p class="tagline">all-MiniLM-L6-v2 running in your browser via Transformers.js — no server needed</p>
+  </header>
+
+  <!-- Tab navigation -->
+  <nav class="tab-nav" role="tablist" aria-label="Demo tabs">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-semantic-search" data-tab="semantic-search">Semantic Search</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sentence-similarity" data-tab="sentence-similarity">Sentence Similarity</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-text-clustering" data-tab="text-clustering">Text Clustering</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-duplicate-detection" data-tab="duplicate-detection">Duplicate Detection</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-odd-one-out" data-tab="odd-one-out">Odd One Out</button>
+  </nav>
+
+  <!-- Tab panels -->
+  <main class="tab-panels">
+    <!-- Semantic Search -->
+    <section id="panel-semantic-search" class="tab-panel active" role="tabpanel" aria-labelledby="tab-semantic-search">
+      <div class="demo-header">
+        <h2>Semantic Search</h2>
+        <p>Type a question or phrase — the model finds the most relevant entries from an 80+ item corpus by meaning, not keywords.</p>
+      </div>
+      <div class="demo-content">
+        <div class="input-group">
+          <label for="search-query">Search query</label>
+          <div class="input-row">
+            <input type="text" id="search-query" placeholder="e.g. How do computers learn?" value="How do computers learn?">
+            <button id="search-btn" class="btn btn-primary">Search</button>
+          </div>
+        </div>
+        <div id="search-results" class="results-area"></div>
+        <div class="chart-container">
+          <canvas id="search-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sentence Similarity -->
+    <section id="panel-sentence-similarity" class="tab-panel" role="tabpanel" aria-labelledby="tab-sentence-similarity">
+      <div class="demo-header">
+        <h2>Sentence Similarity</h2>
+        <p>Compare two sentences — see how similar they are in meaning on a 0–1 scale.</p>
+      </div>
+      <div class="demo-content">
+        <div class="similarity-inputs">
+          <div class="input-group">
+            <label for="sentence-a">Sentence A</label>
+            <textarea id="sentence-a" rows="3" placeholder="Enter first sentence...">The cat sat on the warm windowsill and watched the birds outside.</textarea>
+          </div>
+          <div class="input-group">
+            <label for="sentence-b">Sentence B</label>
+            <textarea id="sentence-b" rows="3" placeholder="Enter second sentence...">A kitten was perched by the window, observing the birds in the garden.</textarea>
+          </div>
+        </div>
+        <button id="similarity-btn" class="btn btn-primary">Compare</button>
+        <div id="similarity-result" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- Text Clustering -->
+    <section id="panel-text-clustering" class="tab-panel" role="tabpanel" aria-labelledby="tab-text-clustering">
+      <div class="demo-header">
+        <h2>Text Clustering</h2>
+        <p>Enter sentences (one per line) — the model groups them into clusters by meaning and shows them on a 2D scatter plot.</p>
+      </div>
+      <div class="demo-content">
+        <div class="input-group">
+          <label for="cluster-texts">Sentences (one per line)</label>
+          <textarea id="cluster-texts" rows="8" placeholder="Enter sentences, one per line..."></textarea>
+        </div>
+        <div class="controls-row">
+          <div class="input-group inline">
+            <label for="cluster-k">Number of clusters (k)</label>
+            <input type="number" id="cluster-k" min="2" max="10" value="3">
+          </div>
+          <button id="cluster-load-btn" class="btn btn-secondary">Load Examples</button>
+          <button id="cluster-btn" class="btn btn-primary">Cluster</button>
+        </div>
+        <div class="chart-container">
+          <canvas id="cluster-chart"></canvas>
+        </div>
+        <div id="cluster-results" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- Duplicate Detection -->
+    <section id="panel-duplicate-detection" class="tab-panel" role="tabpanel" aria-labelledby="tab-duplicate-detection">
+      <div class="demo-header">
+        <h2>Duplicate Detection</h2>
+        <p>Find near-duplicate pairs in a list of texts. Adjust the similarity threshold to control sensitivity.</p>
+      </div>
+      <div class="demo-content">
+        <div class="input-group">
+          <label for="duplicate-texts">Sentences (one per line)</label>
+          <textarea id="duplicate-texts" rows="8" placeholder="Enter sentences, one per line..."></textarea>
+        </div>
+        <div class="controls-row">
+          <div class="input-group inline">
+            <label for="duplicate-threshold">Threshold: <span id="threshold-value">0.80</span></label>
+            <input type="range" id="duplicate-threshold" min="0.5" max="0.99" step="0.01" value="0.80">
+          </div>
+          <button id="duplicate-load-btn" class="btn btn-secondary">Load Examples</button>
+          <button id="duplicate-btn" class="btn btn-primary">Detect Duplicates</button>
+        </div>
+        <div class="heatmap-container">
+          <canvas id="heatmap-canvas"></canvas>
+        </div>
+        <div id="duplicate-results" class="results-area"></div>
+      </div>
+    </section>
+
+    <!-- Odd One Out -->
+    <section id="panel-odd-one-out" class="tab-panel" role="tabpanel" aria-labelledby="tab-odd-one-out">
+      <div class="demo-header">
+        <h2>Odd One Out</h2>
+        <p>Can you spot the outlier? Pick the sentence that doesn't belong — then see if the model agrees.</p>
+      </div>
+      <div class="demo-content">
+        <div class="game-status">
+          <span id="game-score">Score: 0 / 0</span>
+          <button id="game-start-btn" class="btn btn-primary">Start Game</button>
+        </div>
+        <div id="game-area" class="game-area"></div>
+        <div id="game-feedback" class="results-area"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Model: <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2" target="_blank" rel="noopener">Xenova/all-MiniLM-L6-v2</a> (22.7M params, 384-dim) &middot; Powered by <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a> &middot; <a href="https://github.com/scarolan/minilm-explorer" target="_blank" rel="noopener">Source</a></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
